@@ -11,3 +11,6 @@ self.addEventListener('fetch',event=>{
 });
 
 self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil((async()=>{const wins=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const client of wins){if('focus'in client)return client.focus()}if(self.clients.openWindow)return self.clients.openWindow('./')})())});
+
+self.addEventListener('push',event=>{let data={};try{data=event.data?event.data.json():{}}catch(e){data={body:event.data?event.data.text():'Você tem um compromisso agora.'}}const title=data.title||'Agenda da Mile 💜';const options={body:data.body||'Você tem um compromisso agora.',icon:'./icon-192.png',badge:'./icon-192.png',tag:data.tag||'mile-reminder',renotify:true,requireInteraction:true,data:{url:data.url||'/'}};event.waitUntil(self.registration.showNotification(title,options))});
+self.addEventListener('notificationclick',event=>{event.notification.close();const target=event.notification.data&&event.notification.data.url||'/';event.waitUntil((async()=>{const wins=await self.clients.matchAll({type:'window',includeUncontrolled:true});for(const client of wins){if('focus'in client){await client.focus();if('navigate'in client)await client.navigate(target);return}}if(self.clients.openWindow)return self.clients.openWindow(target)})())});
