@@ -12,7 +12,7 @@ module.exports=async function(req,res){
   if(req.method==='PUT'){
    const payload=req.body;if(!payload||!Array.isArray(payload.tasks)||!Array.isArray(payload.diary))return send(res,400,{error:'Formato de dados inválido.'});
    if(payload.tasks.length>5000||payload.diary.length>5000)return send(res,413,{error:'Limite de registros excedido.'});
-   const safe={tasks:payload.tasks,diary:payload.diary.filter(x=>!x.audioId)};
+   const safe={tasks:payload.tasks,diary:payload.diary.map(x=>{const item={...x};delete item.audioId;return item;})};
    await pool.query('INSERT INTO agenda_user_data(account_id,payload,updated_at) VALUES($1,$2::jsonb,now()) ON CONFLICT(account_id) DO UPDATE SET payload=EXCLUDED.payload,updated_at=now()',[accountId,JSON.stringify(safe)]);
    return send(res,200,{ok:true,updatedAt:new Date().toISOString(),audioNote:'Áudios gravados permanecem apenas no aparelho em que foram criados.'});
   }
