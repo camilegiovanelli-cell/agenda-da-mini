@@ -15,7 +15,7 @@ module.exports=async function(req,res){
   const {action,email,password,displayName}=req.body||{};
   if(!['register','login'].includes(action))return send(res,400,{error:'Ação inválida.'});
   const normalized=String(email||'').trim().toLowerCase();
-  if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(normalized))return send(res,400,{error:'Informe um e-mail válido.'});
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalized))return send(res,400,{error:'Informe um e-mail válido.'});
   if(typeof password!=='string'||password.length<10)return send(res,400,{error:'Use uma senha com pelo menos 10 caracteres.'});
   let account;
   if(action==='register'){
