@@ -22,12 +22,12 @@ nav{display:flex;gap:7px;overflow:auto;padding:3px 0 13px;scrollbar-width:none}n
 <div class="welcome"><div><h2>Olá, Camile! 💜</h2><p>Vamos deixar o dia mais leve?</p></div><div class="count" id="counter">0 pendentes</div></div>
 <nav id="nav"><button class="active" data-tab="tarefas">✨ Hoje</button><button data-tab="rotina">🗓️ Rotina fixa</button><button data-tab="diario">📔 Diário de bordo</button><button data-tab="semana">📊 Relatórios</button><button data-tab="ajustes">⚙️ Configurações</button></nav>
 <section id="tab-tarefas">
-<div class="card"><h3>💌 Anotar compromisso</h3><form id="taskForm"><input id="taskInput" class="field" placeholder="O que você precisa lembrar?" required maxlength="180"><div class="voice-row"><button class="btn primary" type="button" id="taskVoiceBtn">🎙️ Adicionar por voz</button><button class="btn hidden" type="button" id="taskStopBtn">⏹ Parar</button></div><p class="status" id="taskVoiceStatus" aria-live="polite">Toque em “Adicionar por voz” e diga, por exemplo, “Amanhã às 14 horas, consulta médica”. A data e o horário serão preenchidos quando reconhecidos. Toque em “Parar” e confira antes de salvar.</p><div class="chips" id="cats"><button type="button" class="chip sel" data-cat="Pessoal">💗 Pessoal</button><button type="button" class="chip" data-cat="Profissional">💼 Profissional</button></div><div class="line"><input id="taskDate" type="date" class="field" aria-label="Data"><input id="taskTime" type="time" class="field" aria-label="Horário"></div><div class="line"><select id="repeat" class="field" aria-label="Repetição"><option value="none">Não repetir</option><option value="daily">Todos os dias</option><option value="weekly">Toda semana</option></select><button class="btn primary" type="submit" id="taskSaveBtn">＋ Salvar compromisso</button></div></form><p class="hint">🎙️ Se o reconhecimento de voz não estiver disponível no navegador, toque no campo e use o microfone do teclado do iPhone.</p></div>
-<div class="card"><h3>🗓️ Minha agenda do dia</h3><div class="line"><input id="dayViewDate" type="date" class="field" aria-label="Dia da agenda"><button class="btn" id="todayViewBtn" type="button">Hoje</button></div><div id="dayTimeline"></div></div><div class="card"><h3>🌼 O que vem por aí</h3><div class="chips"><button class="chip sel" data-filter="all">Tudo</button><button class="chip" data-filter="Pessoal">Pessoal</button><button class="chip" data-filter="Profissional">Profissional</button><button class="chip" data-filter="done">Concluídas</button></div><div id="taskList"></div></div>
+<div class="card"><h3>💌 Anotar compromisso</h3><form id="taskForm"><input id="taskInput" class="field" placeholder="O que você precisa lembrar?" required maxlength="180"><div class="chips" id="cats"><button type="button" class="chip sel" data-cat="Pessoal">💗 Pessoal</button><button type="button" class="chip" data-cat="Profissional">💼 Profissional</button></div><div class="line"><input id="taskDate" type="date" class="field" aria-label="Data"><input id="taskTime" type="time" class="field" aria-label="Horário"></div><div class="line"><select id="repeat" class="field" aria-label="Repetição"><option value="none">Não repetir</option><option value="daily">Todos os dias</option><option value="weekly">Toda semana</option></select><button class="btn primary" type="submit" id="taskSaveBtn">＋ Salvar compromisso</button></div></form><p class="hint">Preencha o compromisso, a data e o horário. Se ativar os lembretes, a Mile avisará no horário marcado enquanto a agenda estiver ativa.</p></div>
+<div class="card"><h3>🗓️ Minha agenda do dia/</h3><div class="line"><input id="dayViewDate" type="date" class="field" aria-label="Dia da agenda"><button class="btn" id="todayViewBtn" type="button">Hoje</button></div><div id="dayTimeline"></div></div><div class="card"><h3>🌼 O que vem por aí</h3><div class="chips"><button class="chip sel" data-filter="all">Tudo</button><button class="chip" data-filter="Pessoal">Pessoal</button><button class="chip" data-filter="Profissional">Profissional</button><button class="chip" data-filter="done">Concluídas</button></div><div id="taskList"></div></div>
 </section>
 <section id="tab-rotina" class="hidden"><div class="card"><h3>🌷 Minha rotina semanal · Coordenação Geral</h3><p class="hint">Grade-base. Compromissos extras são adicionados na agenda diária, sem alterar esta rotina.</p><div id="routineGrid"></div></div></section><section id="tab-diario" class="hidden"><div class="card"><h3>✅ Diário automático — atividades concluídas</h3><p class="hint" style="margin:0 0 10px">Este resumo é atualizado automaticamente sempre que você marca ou desmarca uma atividade como feita.</p><div id="completedDiarySummary"></div></div><div class="card"><h3>📔 Meu diário pessoal</h3><form id="diaryForm"><textarea id="diaryInput" class="field" rows="5" placeholder="Como foi seu dia? O que aconteceu? O que quer guardar na memória?"></textarea><div class="voice-row"><button class="btn" type="button" id="diaryVoiceBtn">🎙️ Ditado para o diário</button><button class="btn yellow" type="button" id="recordBtn">🔴 Iniciar gravação</button><button class="btn" type="button" id="stopRecordBtn" disabled>⏹️ Parar e finalizar</button></div><p class="status" id="diaryVoiceStatus" aria-live="polite">Você pode ditar para transformar sua fala em texto ou gravar um áudio para guardar junto ao registro.</p><audio id="recordPreview" class="audio-player hidden" controls></audio><button class="btn primary" style="margin-top:9px;width:100%">Guardar no diário ♡</button></form><p class="hint">Seus textos e áudios ficam salvos neste aparelho/navegador. Faça backup dos textos; os arquivos de áudio não são incluídos no backup JSON.</p></div><div class="card"><h3>🌙 Registros anteriores</h3><div id="diaryList"></div></div></section>
 <section id="tab-semana" class="hidden"><div class="card"><h3>🌷 Resumo da semana</h3><div id="weekly"></div><button class="btn yellow" id="exportBtn" style="width:100%;margin-top:12px">⬇️ Exportar meu backup</button><p class="hint">Guarde o arquivo de backup para não perder seus registros se trocar de aparelho ou limpar os dados do Safari.</p></div><div class="card"><h3>📥 Restaurar backup</h3><input type="file" id="importFile" accept=".json,application/json" class="field"><button class="btn" id="importBtn" style="margin-top:9px;width:100%">Restaurar dados</button></div></section>
-<section id="tab-ajustes" class="hidden"><div class="card"><h3>🔔 Lembretes da Mile</h3><p style="font-size:13px;line-height:1.6">A Mile pode tentar avisar 15 minutos antes. No iPhone, avisos pontuais dependem das permissões do navegador e podem não disparar se a página estiver fechada ou suspensa.</p><label style="display:flex;gap:9px;align-items:center;font-size:13px;margin:12px 0"><input type="checkbox" id="remindersEnabled" checked> Ativar lembretes automáticos 15 minutos antes</label><button class="btn primary" id="notifyBtn" style="width:100%">Permitir notificações</button><p class="hint" id="notifyStatus">Os dados ficam guardados neste navegador. Exporte um backup JSON e salve no Google Drive.</p></div><div class="card"><h3>🧸 Sobre seu cantinho</h3><p style="font-size:13px;line-height:1.6">Agenda da Camile foi feita para reunir vida pessoal, compromissos profissionais e lembranças do dia, com leveza e carinho.</p><button class="btn" id="clearBtn">Apagar todos os dados</button></div></section>
+<section id="tab-ajustes" class="hidden"><div class="card"><h3>🔔 Lembretes da Mile</h3><p style="font-size:13px;line-height:1.6">Ative as notificações para receber um aviso com som no horário do compromisso. Para o aviso tocar com a agenda fechada no iPhone, instale a agenda na Tela de Início, permita notificações e mantenha os lembretes configurados. O iPhone pode limitar alarmes locais quando o aplicativo não está aberto; por isso, esta versão verifica os horários enquanto a agenda está ativa.</p><label style="display:flex;gap:9px;align-items:center;font-size:13px;margin:12px 0"><input type="checkbox" id="remindersEnabled" checked> Ativar lembretes</label><button class="btn primary" id="notifyBtn" style="width:100%">Ativar notificações</button><p class="hint" id="notifyStatus">Os lembretes serão disparados no horário marcado enquanto a agenda estiver ativa.</p></div><div class="card"><h3>🧸 Sobre seu cantinho</h3><p style="font-size:13px;line-height:1.6">Agenda da Camile foi feita para reunir vida pessoal, compromissos profissionais e lembranças do dia, com leveza e carinho.</p><button class="btn" id="clearBtn">Apagar todos os dados</button></div></section>
 <div class="footer">Feita com carinho para você · Agenda da Camile ♡</div>
 </main>
 <script>
@@ -39,7 +39,7 @@ let data;try{data=JSON.parse(localStorage.getItem('camile-agenda-data')||'{"task
 let category='Profissional',filter='all';
 function inferCategory(title){const x=title.toLocaleLowerCase('pt-BR');if(/\b(reunião|reuniao|trabalho|escola|professor|coordenação|coordenacao|planejamento|atpc|documento|relatório|relatorio|prazo|cliente|equipe|curso|formação|formacao|projeto|entrega|serviço|servico|consulta profissional)\b/.test(x))return 'Profissional';if(/\b(médic|medic|consulta|dentista|mercado|comprar|buscar|filh|crianças|criancas|casa|carro|família|familia|aniversário|aniversario|remédio|remedio|academia|pagar conta)\b/.test(x))return 'Pessoal';return category;}
 
-function save(){localStorage.setItem('camile-agenda-data',JSON.stringify(data));render()}
+function save(){localStorage.setItem('camile-agenda-data',JSON.stringify(data));render();if(window.syncAgendaCloud)window.syncAgendaCloud()}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function dateLabel(d){if(!d)return 'Sem data';if(d===iso(today))return 'Hoje';return new Date(d+'T12:00:00').toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})}
 function render(){const routineDays=[["SEGUNDA","Montagem PPT ATPCG","Montagem PPT ATPCG","Montagem PPT ATPCG","Montagem PPT ATPCG","Montagem PPT ATPCG","Demandas","Demandas","Demandas","Demandas","Planejamento","ATPCG"],["TERÇA","Acompanhamento ATPCA","Demandas","Escola de Gestão","Escola de Gestão","Planejamento","Apoio/Demandas","Apoio/Demandas","Demandas","Demandas","Demandas","ATPCG"],["QUARTA","Acompanhamento ATPCA","Demandas","Demandas","ATPC EFAPE","ATPC EFAPE","Demandas","Demandas","Tutoria","Apoio/Demandas","Apoio/Demandas","Demandas"],["QUINTA","Acompanhamento ATPCA","Apoio/Demandas","Apoio/Demandas","Demandas","Demandas","Demandas","Multiplica SP","Multiplica SP","Multiplica SP","Pauta ATPCG","Pauta ATPCG"],["SEXTA","Demandas","Demandas","Demandas","Apoio/Demandas","Apoio/Demandas","Demandas","Demandas","Tutoria","Alinhamento PAAC","Alinhamento PAAC","Demandas"]];
@@ -54,10 +54,10 @@ const selectedDay=$('#dayViewDate').value||iso(today);const dayTasks=data.tasks.
 $('#dayTimeline').innerHTML=dayTasks.length?dayTasks.map(t=>'<div class="timeline-item '+(t.done?'done':'')+'"><div class="timeline-time">'+(t.time?esc(t.time):'— —')+'</div><div class="timeline-body"><div class="timeline-title"><span class="timeline-dot" style="background:'+(t.category==='Profissional'?'#f2a85b':'#b8a0f0')+'"></span>'+esc(t.title)+'</div><div class="timeline-meta">'+(t.category==='Profissional'?'💼 Profissional':'💗 Pessoal')+' '+(t.done?'· Concluído':'')+(t.reminder!==false&&!t.done&&t.time?' · <span class="reminder-pill">Lembrete 15 min antes</span>':'')+'</div></div><div class="timeline-actions"><input class="check" type="checkbox" data-check="'+t.id+'" '+(t.done?'checked':'')+' aria-label="Concluir"><button class="btn small" data-delete="'+t.id+'" aria-label="Excluir">×</button></div></div>').join(''):'<div class="empty">Nenhum compromisso para '+new Date(selectedDay+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+'. 🌷</div>';
 $$('[data-check]').forEach(el=>el.onchange=()=>{let t=data.tasks.find(x=>x.id===el.dataset.check);if(t){t.done=el.checked;t.completedAt=el.checked?new Date().toISOString():null;if(t.done&&t.repeat!=='none'){let n=new Date((t.date||iso(today))+'T12:00:00');n.setDate(n.getDate()+(t.repeat==='daily'?1:7));data.tasks.push({...t,id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),date:iso(n),done:false,completedAt:null})}save()}});
 $$('[data-delete]').forEach(el=>el.onclick=()=>{data.tasks=data.tasks.filter(t=>t.id!==el.dataset.delete);save()});
-$('#diaryList').innerHTML=data.diary.length?[...data.diary].reverse().map(d=>'<div class="log">'+(d.text?esc(d.text).replace(/\\n/g,'<br>'):'<i>Registro de áudio</i>')+(d.audioId?'<audio class="audio-player" controls data-audio="'+esc(d.audioId)+'"></audio>':'')+'<small>'+new Date(d.created).toLocaleString('pt-BR')+'</small></div>').join(''):'<div class="empty">Seus registros aparecerão aqui. 💌</div>';
+$('#diaryList').innerHTML=data.diary.length?[...data.diary].reverse().map(d=>'<div class="log">'+esc(d.text||'')+'<small>'+new Date(d.created).toLocaleString('pt-BR')+'</small></div>').join(''):'<div class="empty">Seus registros aparecerão aqui. 💌</div>';
 const completed=data.tasks.filter(t=>t.done).sort((a,b)=>String(b.completedAt||b.created||'').localeCompare(String(a.completedAt||a.created||'')));
 if(!completed.length){$('#completedDiarySummary').innerHTML='<div class="empty">Ainda não há atividades marcadas como feitas. Quando você marcar uma tarefa, ela aparecerá aqui automaticamente. 🌷</div>';}else{const groups={};for(const t of completed){const stamp=t.completedAt||t.created||new Date().toISOString();const dt=new Date(stamp);const key=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');(groups[key]||(groups[key]=[])).push(t)}$('#completedDiarySummary').innerHTML=Object.keys(groups).sort((a,b)=>b.localeCompare(a)).map(day=>'<div class="log"><b>📅 '+new Date(day+'T12:00:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</b>'+groups[day].map(t=>'<div style="margin-top:8px">✅ '+esc(t.title)+' <span class="tag">'+(t.category==='Pessoal'?'💗 Pessoal':'💼 Profissional')+'</span><small>'+((t.time?'Horário previsto: '+esc(t.time)+' · ':'')+'Compromisso: '+dateLabel(t.date))+'</small></div>').join('')+'</div>').join('')}
-loadDiaryAudioPlayers();
+
 let week=new Date();week.setDate(week.getDate()-6);let start=iso(week),end=iso(today);let w=data.tasks.filter(t=>t.date&&t.date>=start&&t.date<=end);let finished=w.filter(t=>t.done).length;
 $('#weekly').innerHTML='<p style="font-size:13px;line-height:1.8">📅 Últimos 7 dias<br>🌼 Compromissos registrados: <b>'+w.length+'</b><br>✅ Concluídos: <b>'+finished+'</b><br>💗 Pessoais: <b>'+w.filter(t=>t.category==='Pessoal').length+'</b><br>💼 Profissionais: <b>'+w.filter(t=>t.category==='Profissional').length+'</b><br>📝 Registros no diário: <b>'+data.diary.filter(d=>d.created.slice(0,10)>=start&&d.created.slice(0,10)<=end).length+'</b></p>';
 }
@@ -65,159 +65,17 @@ $$('#cats .chip').forEach(b=>b.onclick=()=>{category=b.dataset.cat;taskHasTransc
 $('#dayViewDate').onchange=render;$('#todayViewBtn').onclick=()=>{$('#dayViewDate').value=iso(new Date());render()};
 $$('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;$$('[data-filter]').forEach(x=>x.classList.toggle('sel',x===b));render()});
 $$('#nav button').forEach(b=>b.onclick=()=>{$$('#nav button').forEach(x=>x.classList.toggle('active',x===b));['tarefas','rotina','diario','semana','ajustes'].forEach(t=>$('#tab-'+t).classList.toggle('hidden',t!==b.dataset.tab))});
-$('#taskForm').onsubmit=e=>{e.preventDefault();let raw=$('#taskInput').value.trim();if(!raw)return;const parsed=parseSpokenAppointment(raw);let title=(parsed.title||raw).trim();if(!title)return;const spoken=taskHasTranscript||/\b(?:amanhã|amanha|hoje|depois de amanhã|depois de amanha|dia \d{1,2}|segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo|às? \d{1,2}|\d{1,2}h\d{0,2})\b/i.test(raw);if(parsed.date)$('#taskDate').value=parsed.date;if(parsed.time)$('#taskTime').value=parsed.time;const chosenCategory=spoken?inferCategory(title):category;const savedDate=$('#taskDate').value||iso(new Date());data.tasks.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),title,category:chosenCategory,date:savedDate,time:$('#taskTime').value,repeat:$('#repeat').value,reminder:$('#remindersEnabled')?$('#remindersEnabled').checked:true,reminderMinutes:15,reminded:false,done:false,created:new Date().toISOString()});$('#taskInput').value='';$('#taskTime').value='';$('#repeat').value='none';$('#dayViewDate').value=savedDate;taskHasTranscript=false;taskVoiceStatus.textContent='Compromisso salvo! Confira sua agenda diária para ver a data e o horário.';taskVoiceIdle();save()};
-$('#diaryForm').onsubmit=async e=>{e.preventDefault();let text=$('#diaryInput').value.trim();if(!text&&!pendingAudioBlob)return;let entry={id:makeId(),text,created:new Date().toISOString()};if(pendingAudioBlob){entry.audioId=entry.id;await putAudio(entry.audioId,pendingAudioBlob);pendingAudioBlob=null;$('#recordPreview').classList.add('hidden');$('#recordPreview').removeAttribute('src');resetRecorderButton()}data.diary.push(entry);$('#diaryInput').value='';$('#diaryVoiceStatus').textContent='Registro guardado com carinho. ♡';save()};
+$('#taskForm').onsubmit=e=>{e.preventDefault();let raw=$('#taskInput').value.trim();if(!raw)return;const parsed=parseSpokenAppointment(raw);let title=(parsed.title||raw).trim();if(!title)return;const spoken=taskHasTranscript||/\b(?:amanhã|amanha|hoje|depois de amanhã|depois de amanha|dia \d{1,2}|segunda|terça|terca|quarta|quinta|sexta|sábado|sabado|domingo|às? \d{1,2}|\d{1,2}h\d{0,2})\b/i.test(raw);if(parsed.date)$('#taskDate').value=parsed.date;if(parsed.time)$('#taskTime').value=parsed.time;const chosenCategory=spoken?inferCategory(title):category;const savedDate=$('#taskDate').value||iso(new Date());data.tasks.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()),title,category:category,date:savedDate,time:$('#taskTime').value,repeat:$('#repeat').value,reminder:$('#remindersEnabled')?$('#remindersEnabled').checked:true,reminded:false,done:false,created:new Date().toISOString()});$('#taskInput').value='';$('#taskTime').value='';$('#repeat').value='none';$('#dayViewDate').value=savedDate;save()};
+$('#diaryForm').onsubmit=e=>{e.preventDefault();let text=$('#diaryInput').value.trim();if(!text)return;data.diary.push({id:makeId(),text,created:new Date().toISOString()});$('#diaryInput').value='';save()};
 $('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-agenda-da-camile-'+iso(today)+'.json';a.click();URL.revokeObjectURL(a.href)};
 $('#importBtn').onclick=async()=>{let f=$('#importFile').files[0];if(!f)return alert('Escolha primeiro um arquivo de backup.');try{let d=JSON.parse(await f.text());if(!Array.isArray(d.tasks)||!Array.isArray(d.diary))throw 0;if(confirm('Restaurar o backup? Os dados atuais serão substituídos.')){data=d;save();alert('Backup restaurado!')}}catch{alert('Não consegui ler esse backup. Escolha um arquivo JSON da Agenda da Camile.')}};
-$('#notifyBtn').onclick=async()=>{if(!('Notification'in window)){$('#notifyStatus').textContent='Este navegador não disponibiliza notificações para a agenda.';return}try{let p=await Notification.requestPermission();$('#notifyStatus').textContent=p==='granted'?'Permissão concedida. A Mile verificará os lembretes enquanto a agenda estiver aberta.':'Permissão não concedida.'}catch{$('#notifyStatus').textContent='Não foi possível ativar avisos neste navegador.'}};
+$('#notifyBtn').onclick=async()=>{if(!('Notification'in window)){$('#notifyStatus').textContent='Este navegador não disponibiliza notificações.';return}try{if('serviceWorker'in navigator){await navigator.serviceWorker.register('./sw.js');const p=await Notification.requestPermission();$('#notifyStatus').textContent=p==='granted'?'Notificações permitidas! Faça um teste criando um compromisso para daqui a dois minutos.':'Permissão não concedida. Ative nas configurações do iPhone.';}else{$('#notifyStatus').textContent='Este navegador não oferece suporte a notificações.'}}catch(e){$('#notifyStatus').textContent='Não foi possível ativar. Abra a agenda instalada na Tela de Início e tente novamente.'}};
 $('#remindersEnabled').checked=localStorage.getItem('camile-reminders-enabled')!=='false';$('#remindersEnabled').onchange=()=>{localStorage.setItem('camile-reminders-enabled',$('#remindersEnabled').checked?'true':'false');data.tasks.forEach(t=>{if(!t.done)t.reminder=$('#remindersEnabled').checked});save()};
-function checkUpcomingReminders(){if(!$('#remindersEnabled')?.checked||!('Notification'in window)||Notification.permission!=='granted'||document.visibilityState!=='visible')return;const now=Date.now();let changed=false;for(const t of data.tasks){if(t.done||t.reminder===false||t.reminded||!t.date||!t.time)continue;const at=new Date(t.date+'T'+t.time+':00').getTime(),remindAt=at-15*60*1000;if(now>=remindAt&&now<at&&now-remindAt<6*60*1000){try{new Notification('Agenda da Camile 💜',{body:'Daqui a 15 minutos: '+t.title,tag:'mile-'+t.id});t.reminded=true;changed=true}catch(e){}}}if(changed)localStorage.setItem('camile-agenda-data',JSON.stringify(data))}
+function checkUpcomingReminders(){if(!$('#remindersEnabled')?.checked||!('Notification'in window)||Notification.permission!=='granted'||document.visibilityState!=='visible')return;const now=Date.now();let changed=false;for(const t of data.tasks){if(t.done||t.reminder===false||t.reminded||!t.date||!t.time)continue;const at=new Date(t.date+'T'+t.time+':00').getTime();if(now>=at&&now<at+2*60*1000){try{const opts={body:t.title,tag:'mile-'+t.id,requireInteraction:true,renotify:true,icon:'./icon-192.png',badge:'./icon-192.png'};if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification('Hora do compromisso 💜',opts)).catch(()=>new Notification('Hora do compromisso 💜',opts));}else new Notification('Hora do compromisso 💜',opts);t.reminded=true;changed=true}catch(e){}}}if(changed){localStorage.setItem('camile-agenda-data',JSON.stringify(data));if(window.syncAgendaCloud)window.syncAgendaCloud()}}
 setInterval(checkUpcomingReminders,30000);document.addEventListener('visibilitychange',checkUpcomingReminders);
 $('#clearBtn').onclick=()=>{if(confirm('Tem certeza? Isso apagará tarefas e diário deste aparelho. Exporte um backup antes, se quiser guardar seus dados.')){data={tasks:[],diary:[]};save()}};
 
-// Voz: reconhecimento de fala quando suportado pelo navegador.
 function makeId(){return (crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2))}
-function startSpeech(target,statusEl,buttonEl){
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){statusEl.textContent='O reconhecimento de fala direto não está disponível neste navegador. No iPhone, toque no campo de texto e use o microfone do teclado.';target.focus();return}
- try{
-  const rec=new Speech();rec.lang='pt-BR';rec.interimResults=false;rec.continuous=false;
-  buttonEl.disabled=true;statusEl.textContent='Estou ouvindo… fale agora.';
-  rec.onresult=e=>{const said=Array.from(e.results).map(r=>r[0].transcript).join(' ');target.value=(target.value?target.value.trim()+' ':'')+said;statusEl.textContent='Texto reconhecido! Confira antes de guardar.';target.focus()};
-  rec.onerror=e=>{statusEl.textContent=e.error==='not-allowed'?'Permita o acesso ao microfone nas configurações do navegador.':'Não consegui reconhecer a fala. Tente novamente ou use o microfone do teclado.'};
-  rec.onend=()=>{buttonEl.disabled=false;if(statusEl.textContent==='Estou ouvindo… fale agora.')statusEl.textContent='Não recebi fala. Toque para tentar novamente.'};
-  rec.start();
- }catch(err){buttonEl.disabled=false;statusEl.textContent='Não foi possível iniciar o microfone. Use o microfone do teclado do iPhone.'}
-}
-
-
-
-// Interpreta expressões comuns em português e preenche data/hora a partir da fala.
-function localISODate(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function parseSpokenAppointment(input){
- let text=input.replace(/\s+/g,' ').trim();
- // Remove duplicação típica do ditado do teclado/iOS.
- const words=text.split(' ');for(let size=Math.floor(words.length/2);size>=3;size--){if(words.length>=size*2){const a=words.slice(0,size).join(' ').replace(/[.,!?]/g,'').toLocaleLowerCase('pt-BR');const b=words.slice(size,size*2).join(' ').replace(/[.,!?]/g,'').toLocaleLowerCase('pt-BR');if(a===b){text=words.slice(0,size).join(' ');break}}}
- const base=new Date();base.setHours(0,0,0,0);let date='',time='';
- const boundary='(^|[^A-Za-z0-9])';
- function removeMatch(re){const m=text.match(re);if(m){text=text.replace(re,' ');return m[0].trim()}return ''}
- // Datas relativas: detectar em texto normalizado para não depender do suporte a acentos do navegador.
- const normalizePt=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
- const normalizedText=normalizePt(text);
- // Dias da semana: escolher a próxima ocorrência; se disser o dia de hoje, considerar hoje.
- const weekdayNames={'domingo':0,'segunda':1,'segunda-feira':1,'terca':2,'terca-feira':2,'quarta':3,'quarta-feira':3,'quinta':4,'quinta-feira':4,'sexta':5,'sexta-feira':5,'sabado':6};
- const weekdayMatch=normalizedText.match(/(^|[^a-z0-9])(domingo|segunda(?:-feira)?|terca(?:-feira)?|quarta(?:-feira)?|quinta(?:-feira)?|sexta(?:-feira)?|sabado)(?=$|[^a-z0-9])/i);
- if(weekdayMatch){
-   const spokenDay=weekdayMatch[2].toLowerCase();
-   const targetDay=weekdayNames[spokenDay];
-   const d=new Date(base);
-   let delta=(targetDay-d.getDay()+7)%7;
-   // “próximo domingo/segunda” means the following week if that day is today.
-   const prefix=normalizedText.slice(Math.max(0,weekdayMatch.index-12),weekdayMatch.index);
-   if(delta===0 && /\b(proximo|proxima)\s*$/.test(prefix))delta=7;
-   d.setDate(d.getDate()+delta);
-   date=localISODate(d);
-   text=text.replace(new RegExp('(^|[^A-Za-z0-9])'+weekdayMatch[2].replace('-','\\-')+'(?=$|[^A-Za-z0-9])','i'),' ');
- }
- if(date){} else if(/(^|[^a-z0-9])depois\s+de\s+amanha(?=$|[^a-z0-9])/i.test(normalizedText)){const d=new Date(base);d.setDate(d.getDate()+2);date=localISODate(d);text=text.replace(/(^|[^A-Za-z0-9])depois\s+de\s+amanh[ãa](?=$|[^A-Za-z0-9])/i,' ')}
- else if(/(^|[^a-z0-9])amanha(?=$|[^a-z0-9])/i.test(normalizedText)){const d=new Date(base);d.setDate(d.getDate()+1);date=localISODate(d);text=text.replace(/(^|[^A-Za-z0-9])amanh[ãa](?=$|[^A-Za-z0-9])/i,' ')}
- else if(/(^|[^a-z0-9])hoje(?=$|[^a-z0-9])/i.test(normalizedText)){date=localISODate(base);text=text.replace(/(^|[^A-Za-z0-9])hoje(?=$|[^A-Za-z0-9])/i,' ')}
- else {
-  let m=text.match(/(?:^|[^\d])(dia\s*)?(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?(?=$|[^\d])/i);
-  if(m){let day=Number(m[2]),month=Number(m[3]),year=m[4]?Number(m[4]):base.getFullYear();if(year<100)year+=2000;const d=new Date(year,month-1,day);if(d.getDate()===day&&d.getMonth()===month-1){date=localISODate(d);text=text.replace(m[0],' ')}}
-  else {m=text.match(/(^|[^A-Za-z0-9])dia\s+(\d{1,2})(?=$|[^\d])/i);if(m){const day=Number(m[2]);if(day>=1&&day<=31){let d=new Date(base.getFullYear(),base.getMonth(),day);if(d<base||d.getMonth()!==base.getMonth())d=new Date(base.getFullYear(),base.getMonth()+1,day);date=localISODate(d);text=text.replace(m[0],' ')}}}
- }
- // Hora em algarismos (7h40, 7:40, às 8, às 8 horas) e por extenso (às oito).
- const numberWords={'zero':0,'uma':1,'um':1,'duas':2,'dois':2,'três':3,'tres':3,'quatro':4,'cinco':5,'seis':6,'sete':7,'oito':8,'nove':9,'dez':10,'onze':11,'doze':12,'treze':13,'catorze':14,'quatorze':14,'quinze':15,'dezesseis':16,'dezessete':17,'dezoito':18,'dezenove':19,'vinte':20};
- let tm=text.match(/(^|[^A-Za-z0-9])(?:às?\s*|as\s*)(\d{1,2})(?:\s*(?:e\s*)?(\d{1,2})|[:h](\d{2}))?\s*(?:horas?|h)?(?=$|[^A-Za-z0-9])/i);
- if(!tm)tm=text.match(/(^|[^A-Za-z0-9])(\d{1,2})\s*(?:horas?|h)(?:\s*(\d{2})\s*(?:minutos?)?)?(?=$|[^A-Za-z0-9])/i);
- if(tm){let h=Number(tm[2]),m=Number(tm[4]||tm[3]||0);if(h<=23&&m<=59){time=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');text=text.replace(tm[0],' ')}}
- else {const spoken=text.match(/(^|[^A-Za-z0-9])(?:às?\s*|as\s*)(zero|uma|um|duas|dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezesseis|dezessete|dezoito|dezenove|vinte)(?:\s+horas?)?(?=$|[^A-Za-z0-9])/i);if(spoken){const h=numberWords[spoken[2].toLocaleLowerCase('pt-BR')];time=String(h).padStart(2,'0')+':00';text=text.replace(spoken[0],' ')}}
- text=text.replace(/\b(?:para|no|na|dia)\b/gi,' ').replace(/\s+([,.;])/g,'$1').replace(/^[\s,.;:-]+|[\s,.;:-]+$/g,'').replace(/\s{2,}/g,' ').trim();
- return {title:text,date,time};
-}
-
-// Fluxo de compromisso por voz. Só libera nova captura quando o navegador encerra a anterior.
-let taskRecognition=null, taskListening=false, taskHasTranscript=false;
-const taskVoiceBtn=$('#taskVoiceBtn'), taskStopBtn=$('#taskStopBtn'), taskVoiceStatus=$('#taskVoiceStatus'), taskInput=$('#taskInput'), taskSaveBtn=$('#taskSaveBtn');
-function taskVoiceIdle(){taskListening=false;taskRecognition=null;taskVoiceBtn.classList.remove('recording');taskVoiceBtn.textContent=taskHasTranscript?'🎙️ Gravar novamente':'🎙️ Adicionar por voz';taskStopBtn.classList.add('hidden');taskStopBtn.disabled=true;taskVoiceBtn.disabled=false;taskSaveBtn.textContent='＋ Salvar compromisso'}
-let taskVoiceGeneration=0, taskStopWatchdog=null;
-taskVoiceBtn.onclick=()=>{
- if(taskListening||taskVoiceBtn.disabled)return;
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){taskVoiceStatus.textContent='O reconhecimento direto não está disponível neste navegador. Toque no campo de texto e use o microfone do teclado do iPhone; depois toque em “Salvar compromisso”.';taskInput.focus();return}
- const generation=++taskVoiceGeneration;
- if(taskRecognition){try{taskRecognition.abort()}catch(e){}}
- let recognition=null, gotResult=false, ended=false, errorMessage='', endWatchdog=null;
- const cleanup=()=>{if(endWatchdog){clearTimeout(endWatchdog);endWatchdog=null}if(taskStopWatchdog){clearTimeout(taskStopWatchdog);taskStopWatchdog=null}if(generation!==taskVoiceGeneration)return;taskListening=false;taskRecognition=null;taskVoiceBtn.classList.remove('recording');taskVoiceBtn.textContent=taskHasTranscript?'🎙️ Gravar novamente':'🎙️ Adicionar por voz';taskStopBtn.classList.add('hidden');taskStopBtn.disabled=true;taskVoiceBtn.disabled=false};
- const finishAfterEnd=()=>{
-   if(ended)return;ended=true;
-   if(gotResult){const raw=taskInput.value.trim();if(raw){const parsed=parseSpokenAppointment(raw);taskInput.value=parsed.title||raw;if(parsed.date)$('#taskDate').value=parsed.date;if(parsed.time)$('#taskTime').value=parsed.time;taskHasTranscript=true;taskVoiceStatus.textContent='Texto reconhecido! '+(parsed.date?'Data preenchida. ':'')+(parsed.time?'Horário preenchido. ':'')+'Confira e toque em “Salvar compromisso”.'}}
-   else taskVoiceStatus.textContent=errorMessage||'Não recebi fala nesta tentativa. Toque em “Adicionar por voz” para tentar novamente ou use o microfone do teclado.';
-   cleanup();
- };
- try{
-  recognition=new Speech();taskRecognition=recognition;recognition.lang='pt-BR';recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=1;
-  taskHasTranscript=false;taskInput.value='';taskListening=true;taskVoiceBtn.textContent='🎙️ Ouvindo…';taskVoiceBtn.classList.add('recording');taskVoiceBtn.disabled=true;taskStopBtn.classList.remove('hidden');taskStopBtn.disabled=false;taskVoiceStatus.textContent='Estou ouvindo. Fale o compromisso e aguarde o texto aparecer. Se necessário, toque em “Parar”.';
-  recognition.onresult=e=>{if(generation!==taskVoiceGeneration||ended)return;const results=[];for(let i=0;i<e.results.length;i++){const item=e.results[i][0]&&e.results[i][0].transcript?e.results[i][0].transcript.trim():'';if(item)results.push(item)}const transcript=results.join(' ').trim();if(transcript){taskInput.value=transcript;taskHasTranscript=true;gotResult=true;taskVoiceStatus.textContent='Reconheci: “'+transcript+'”. Aguarde ou toque em “Parar” e confira antes de salvar.'}};
-  recognition.onerror=e=>{if(generation!==taskVoiceGeneration||ended)return;errorMessage=e.error==='not-allowed'?'Permita o acesso ao microfone nas configurações do navegador.':e.error==='no-speech'?'Não detectei fala. Toque novamente e fale logo após iniciar.':e.error==='network'?'O reconhecimento falhou por conexão. Confira a internet e tente novamente.':e.error==='aborted'?(gotResult?'Fala capturada. Confira o texto e salve o compromisso.':'A tentativa foi interrompida. Toque novamente para gravar.'):'Não consegui reconhecer a fala. Tente novamente ou use o microfone do teclado.';taskVoiceStatus.textContent=errorMessage+' Finalizando o microfone…';
-   // onerror não significa que a sessão do microfone já foi liberada.
-   // Não chamar finishAfterEnd aqui: só o evento onend libera a próxima captura.
-   if(endWatchdog)clearTimeout(endWatchdog);
-   endWatchdog=setTimeout(()=>{
-    if(generation!==taskVoiceGeneration||ended)return;
-    taskVoiceStatus.textContent=(errorMessage||'A captura encontrou um problema.')+' Reiniciando a captura para liberar a próxima tentativa…';
-    try{recognition.abort()}catch(e){}
-    // Recuperação de segurança: se Safari não emitir onend, libera a interface
-    // após abortar. A próxima tentativa também aborta a referência anterior.
-    taskStopWatchdog=setTimeout(()=>{if(generation!==taskVoiceGeneration||ended)return;finishAfterEnd()},1800);
-   },2500);
-  };
-  recognition.onend=()=>{if(generation!==taskVoiceGeneration||ended)return;finishAfterEnd()};
-  recognition.start();
- }catch(err){if(recognition){try{recognition.onresult=null;recognition.onerror=null;recognition.onend=null;recognition.abort()}catch(e){}}errorMessage='Não foi possível iniciar o microfone. Confira a permissão do Safari e tente novamente.';taskVoiceStatus.textContent=errorMessage;cleanup()}
-};
-taskStopBtn.onclick=()=>{const recognition=taskRecognition;if(!recognition||!taskListening)return;taskVoiceStatus.textContent='Finalizando a fala…';taskStopBtn.disabled=true;try{recognition.stop()}catch(e){try{recognition.abort()}catch(_){}}if(taskStopWatchdog)clearTimeout(taskStopWatchdog);const generation=taskVoiceGeneration;taskStopWatchdog=setTimeout(()=>{if(generation!==taskVoiceGeneration||!taskListening)return;taskVoiceStatus.textContent='O Safari demorou a encerrar. Estou liberando a interface para você tentar novamente.';try{recognition.abort()}catch(_){}const recovery=setTimeout(()=>{if(generation===taskVoiceGeneration&&taskListening){taskStopWatchdog=null;taskVoiceGeneration++;taskVoiceIdle();taskVoiceStatus.textContent='A captura anterior foi interrompida por demora. Toque em “Adicionar por voz” para uma nova tentativa.'}},1800);taskStopWatchdog=recovery},3000)};
-
-$('#diaryVoiceBtn').onclick=()=>startSpeech($('#diaryInput'),$('#diaryVoiceStatus'),$('#diaryVoiceBtn'));
-
-// Áudios do diário são guardados em IndexedDB, fora do limite pequeno do localStorage.
-let audioDBPromise;
-function openAudioDB(){if(!('indexedDB'in window))return Promise.reject(new Error('IndexedDB indisponível'));if(!audioDBPromise)audioDBPromise=new Promise((resolve,reject)=>{const req=indexedDB.open('agenda-camile-audios',1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('audios'))req.result.createObjectStore('audios')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return audioDBPromise}
-async function putAudio(id,blob){const db=await openAudioDB();return new Promise((resolve,reject)=>{const tx=db.transaction('audios','readwrite');tx.objectStore('audios').put(blob,id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-async function getAudio(id){const db=await openAudioDB();return new Promise((resolve,reject)=>{const req=db.transaction('audios','readonly').objectStore('audios').get(id);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
-async function loadDiaryAudioPlayers(){for(const el of document.querySelectorAll('audio[data-audio]')){try{const blob=await getAudio(el.dataset.audio);if(blob)el.src=URL.createObjectURL(blob);else el.outerHTML='<p class="hint">Áudio não encontrado neste aparelho.</p>'}catch{el.outerHTML='<p class="hint">Não foi possível carregar este áudio.</p>'}}}
-let mediaRecorder=null,recordChunks=[],pendingAudioBlob=null,recordStream=null,recordingStarted=false;
-const recordBtn=$('#recordBtn'),stopRecordBtn=$('#stopRecordBtn'),diaryStatus=$('#diaryVoiceStatus'),recordPreview=$('#recordPreview');
-function resetRecorderButton(){recordBtn.textContent='🔴 Iniciar gravação';recordBtn.classList.remove('recording');recordBtn.disabled=false;stopRecordBtn.disabled=true}
-recordBtn.onclick=async()=>{
- if(recordingStarted)return;
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){diaryStatus.textContent='Este navegador não permite gravar áudio diretamente. Abra a agenda no Safari atualizado, usando HTTPS, e permita o microfone.';return}
- try{
-  recordBtn.disabled=true;diaryStatus.textContent='Solicitando acesso ao microfone…';
-  recordStream=await navigator.mediaDevices.getUserMedia({audio:true});
-  const mime=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
-  mediaRecorder=new MediaRecorder(recordStream,mime?{mimeType:mime}:undefined);recordChunks=[];recordingStarted=true;
-  mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)recordChunks.push(e.data)};
-  mediaRecorder.onerror=()=>{diaryStatus.textContent='Ocorreu um erro durante a gravação. Tente novamente.';finishRecordingCleanup()};
-  mediaRecorder.onstop=()=>{
-   pendingAudioBlob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/mp4'});
-   if(pendingAudioBlob.size){recordPreview.src=URL.createObjectURL(pendingAudioBlob);recordPreview.classList.remove('hidden');diaryStatus.textContent='Gravação finalizada! Ouça abaixo e toque em “Guardar no diário” para salvar.'}
-   else{diaryStatus.textContent='A gravação ficou vazia. Confira a permissão do microfone e tente novamente.'}
-   finishRecordingCleanup();
-  };
-  // O timeslice ajuda o Safari a entregar partes do áudio durante gravações longas.
-  mediaRecorder.start(1000);recordBtn.textContent='🔴 Gravando…';recordBtn.classList.add('recording');recordBtn.disabled=true;stopRecordBtn.disabled=false;diaryStatus.textContent='Gravando áudio. Quando terminar, toque em “Parar e finalizar”.';
- }catch(err){diaryStatus.textContent='Não consegui acessar o microfone. Confira a permissão do Safari e tente novamente.';finishRecordingCleanup()}
-};
-function finishRecordingCleanup(){recordingStarted=false;if(recordStream){recordStream.getTracks().forEach(t=>{try{t.stop()}catch(e){}});recordStream=null}resetRecorderButton()}
-stopRecordBtn.onclick=()=>{
- if(!mediaRecorder||!recordingStarted){diaryStatus.textContent='Não há gravação ativa para finalizar.';return}
- stopRecordBtn.disabled=true;diaryStatus.textContent='Finalizando o áudio… aguarde um instante.';
- try{if(mediaRecorder.state==='recording'||mediaRecorder.state==='paused')mediaRecorder.stop();else{diaryStatus.textContent='A gravação já foi encerrada. Aguarde o áudio aparecer.'}}
- catch(err){diaryStatus.textContent='Não consegui finalizar automaticamente. Toque em iniciar e tente novamente.';finishRecordingCleanup()}
-};
-
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
 </script><script src="/cloud-client.js"></script></body></html>
